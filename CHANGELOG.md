@@ -1,5 +1,13 @@
 # Changelog
 
+## Frigate 0.18.3 and HailoRT 5.5.0 — 2026-12-06
+
+- Updated Frigate Hailo-10H base image to `ghcr.io/blakeblackshear/frigate:0.18.3-standard-arm64` and HailoRT runtime and wheel defaults to 5.5.0 for Frigate and VLM builds.
+- Added `scripts/upgrade-host-hailort.sh` to stop Frigate, back up its config and database, and install the host PCIe driver and runtime.
+- Upgraded the local host driver, firmware and runtime to 5.5.0 and rebooted.
+- Verified Frigate `0.18.3-a19e23a`, HailoRT and firmware `5.5.0`, Docker `healthy`, and live `hailo10h` inference on three cameras. VLM was not rebuilt or tested.
+- Published ARM64 image as `0.18.3`, `0.18.3-hailort5.5.0`, and `latest` on Docker Hub.
+
 ## Frigate 0.18.2 — 2026-10-18
 
 - Updated Frigate Hailo-10H base image defaults and documentation to `ghcr.io/blakeblackshear/frigate:0.18.2-standard-arm64` with HailoRT 5.4.0.
