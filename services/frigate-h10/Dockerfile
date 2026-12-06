@@ -1,13 +1,13 @@
 # Standalone Frigate image with Hailo-10H support.
 # Based on the community Home Assistant add-on work from:
 # https://github.com/mikehailodev/frigate-hass-addons-h10
-ARG FRIGATE_IMAGE=ghcr.io/blakeblackshear/frigate:0.18.2-standard-arm64
+ARG FRIGATE_IMAGE=ghcr.io/blakeblackshear/frigate:0.18.3-standard-arm64
 FROM ${FRIGATE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
-ARG HAILORT_VERSION=5.4.0
-ARG HAILORT_DEB=hailort_5.4.0_arm64.deb
-ARG HAILORT_WHEEL=hailort-5.4.0-cp311-cp311-linux_aarch64.whl
+ARG HAILORT_VERSION=5.5.0
+ARG HAILORT_DEB=hailort_5.5.0_arm64.deb
+ARG HAILORT_WHEEL=hailort-5.5.0-cp311-cp311-linux_aarch64.whl
 
 # Required local files:
 # - packages/${HAILORT_DEB}
@@ -32,6 +32,6 @@ COPY hailo10h_patch.py /tmp/hailo10h_patch.py
 RUN python3 /tmp/hailo10h_patch.py && rm /tmp/hailo10h_patch.py
 
 LABEL org.opencontainers.image.title="Standalone Frigate Hailo-10H" \
-    org.opencontainers.image.description="Frigate 0.18.2 with HailoRT ${HAILORT_VERSION} and Hailo-10H detector patch" \
-    org.opencontainers.image.version="0.18.2" \
+    org.opencontainers.image.description="Frigate 0.18.3 with HailoRT ${HAILORT_VERSION} and Hailo-10H detector patch" \
+    org.opencontainers.image.version="0.18.3" \
     org.opencontainers.image.source="https://github.com/msorenss/hailo-frigate-standalone"
